@@ -305,74 +305,12 @@ a.app-card:hover { background: #0f1e35; }
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
 
-/* ── USERS TABLE ── */
-.users-table {
-  width: 100%;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-}
-.users-table-head {
-  display: grid;
-  grid-template-columns: 2fr 2fr 1fr;
-  padding: 0.65rem 1.25rem;
-  background: rgba(255,255,255,0.03);
-  border-bottom: 1px solid var(--border);
-}
-.users-table-head span {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.user-row {
-  display: grid;
-  grid-template-columns: 2fr 2fr 1fr;
-  padding: 0.9rem 1.25rem;
-  border-bottom: 1px solid var(--border);
-  align-items: center;
-  transition: background 0.1s;
-}
-.user-row:last-child { border-bottom: none; }
-.user-row:hover { background: rgba(255,255,255,0.02); }
-.user-row-avatar {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-.u-avatar {
-  width: 30px; height: 30px;
-  border-radius: 5px;
-  background: var(--cyan);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: #000;
-  flex-shrink: 0;
-  letter-spacing: -0.02em;
-}
-.u-name { font-size: 0.88rem; font-weight: 600; color: #fff; }
-.u-email { font-size: 0.82rem; color: var(--muted); }
-.u-time { font-size: 0.75rem; color: var(--muted); }
-.users-empty {
-  padding: 3rem;
-  text-align: center;
-  color: var(--muted);
-  font-size: 0.88rem;
-}
 .users-loading {
   padding: 2.5rem;
   text-align: center;
   color: var(--muted);
   font-size: 0.85rem;
 }
-.users-count {
-  font-size: 0.75rem;
-  color: var(--muted);
-  margin-bottom: 1rem;
-}
-.users-count span { color: var(--cyan); font-weight: 700; }
 
 /* ── NEWS ── */
 .news-list { display: flex; flex-direction: column; gap: 1px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--border); }
@@ -546,7 +484,6 @@ footer {
 <div class="tabs-bar">
   <button class="tab-btn active" data-tab="home">Home</button>
   <button class="tab-btn" data-tab="news">News</button>
-  <button class="tab-btn" data-tab="users">Users</button>
 </div>
 
 <div id="tab-home" class="tab-panel active">
@@ -655,20 +592,6 @@ footer {
   </div>
 </div>
 
-<!-- Users tab -->
-<div id="tab-users" class="tab-panel">
-  <div class="section">
-    <div class="section-header">
-      <p class="section-label">Members</p>
-      <h2 class="section-title">Everyone who's signed in</h2>
-    </div>
-    <p class="users-count" id="users-count"></p>
-    <div class="users-table" id="users-table">
-      <div class="users-loading">Loading...</div>
-    </div>
-  </div>
-</div>
-
 <footer>
   <div class="footer-inner">
     <span class="footer-brand">itz<span>toby</span></span>
@@ -765,7 +688,6 @@ footer {
   /* ── Tabs ── */
   var tabBtns = document.querySelectorAll('.tab-btn');
   var tabPanels = document.querySelectorAll('.tab-panel');
-  var usersLoaded = false;
   var newsLoaded = false;
 
   tabBtns.forEach(function(btn) {
@@ -775,27 +697,9 @@ footer {
       tabPanels.forEach(function(p) { p.classList.remove('active'); });
       btn.classList.add('active');
       document.getElementById('tab-' + target).classList.add('active');
-      if (target === 'users' && !usersLoaded) loadUsers();
       if (target === 'news' && !newsLoaded) loadNews();
     });
   });
-
-  /* ── Users list ── */
-  function timeAgo(iso) {
-    if (!iso) return '—';
-    var diff = Date.now() - new Date(iso).getTime();
-    var mins = Math.floor(diff / 60000);
-    if (mins < 1) return 'just now';
-    if (mins < 60) return mins + 'm ago';
-    var hrs = Math.floor(mins / 60);
-    if (hrs < 24) return hrs + 'h ago';
-    return Math.floor(hrs / 24) + 'd ago';
-  }
-
-  function initials(name) {
-    if (!name) return '?';
-    return name.trim().split(/\s+/).map(function(w){ return w[0]; }).join('').toUpperCase().slice(0,2);
-  }
 
   /* ── News ── */
   function loadNews() {
@@ -829,62 +733,6 @@ footer {
 
   function esc(s) {
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  }
-
-  function loadUsers() {
-    usersLoaded = true;
-    var token = null;
-    try { token = JSON.parse(localStorage.getItem('orca_user')).token; } catch(e) {}
-    if (!token) return;
-
-    fetch(API + '/api/data/users?limit=100', {
-      headers: {
-        'X-App-Id': 'app_XnOUnf_n2Js1'
-      }
-    })
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-      var table = document.getElementById('users-table');
-      var docs = (data && (data.docs || data.items || data.data)) || [];
-
-      // Flatten — ItIsNow wraps each doc's payload under .data or .doc
-      docs = docs.map(function(d) { return d.data || d.doc || d; });
-
-      document.getElementById('users-count').innerHTML =
-        '<span>' + docs.length + '</span> user' + (docs.length !== 1 ? 's' : '') + ' registered';
-
-      if (!docs.length) {
-        table.innerHTML = '<div class="users-empty">No users yet. Be the first to sign in.</div>';
-        return;
-      }
-
-      // Sort by lastSeen desc
-      docs.sort(function(a, b) {
-        return new Date(b.lastSeen || 0) - new Date(a.lastSeen || 0);
-      });
-
-      var html = '<div class="users-table-head">' +
-        '<span>User</span><span>Email</span><span>Last seen</span>' +
-        '</div>';
-
-      docs.forEach(function(u) {
-        var name = u.username || u.id || '?';
-        html += '<div class="user-row">' +
-          '<div class="user-row-avatar">' +
-            '<div class="u-avatar">' + initials(name) + '</div>' +
-            '<span class="u-name">' + (u.username || '—') + '</span>' +
-          '</div>' +
-          '<span class="u-email">' + (u.email || '—') + '</span>' +
-          '<span class="u-time">' + timeAgo(u.lastSeen) + '</span>' +
-        '</div>';
-      });
-
-      table.innerHTML = html;
-    })
-    .catch(function() {
-      document.getElementById('users-table').innerHTML =
-        '<div class="users-empty">Could not load users.</div>';
-    });
   }
 </script>
 
