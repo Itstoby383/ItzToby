@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070d1a">
+<title>UpTown - itztoby</title>
+<meta name="description" content="A VR horror game for Meta Quest. One of you is the monster.">
+<meta property="og:title" content="UpTown">
+<meta property="og:description" content="A VR horror game for Meta Quest. One of you is the monster.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #070d1a;
+  --bg2: #0c1526;
+  --border: rgba(255,255,255,0.07);
+  --border-hover: rgba(0,224,255,0.3);
+  --text: #e8edf5;
+  --muted: #64748b;
+  --cyan: #00e0ff;
+  --cyan-dim: rgba(0,224,255,0.1);
+  --cyan-border: rgba(0,224,255,0.2);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(7,13,26,0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand {
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+.brand span { color: var(--cyan); }
+.nav-right { display: flex; align-items: center; gap: 0.5rem; }
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: #94a3b8;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+  text-decoration: none;
+}
+.nav-btn:hover { color: #fff; border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+.nav-btn.danger { color: #f87171; border-color: rgba(248,113,113,0.2); }
+.nav-btn.danger:hover { background: rgba(248,113,113,0.06); border-color: rgba(248,113,113,0.35); }
+
+.btn-cyan {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 6px;
+  background: var(--cyan);
+  color: #000;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+.btn-cyan:hover { opacity: 0.85; }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 6px;
+  background: transparent;
+  color: #94a3b8;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.15s, border-color 0.15s;
+}
+.btn-outline:hover { color: #fff; border-color: rgba(255,255,255,0.2); }
+
+/* ── SECTION ── */
+.section {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+.section-header { margin-bottom: 2rem; }
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 0.5rem;
+}
+.section-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.divider hr { border: none; border-top: 1px solid var(--border); }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+.footer-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.footer-brand { font-size: 0.95rem; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+.footer-brand span { color: var(--cyan); }
+.footer-copy { color: var(--muted); font-size: 0.78rem; }
+
+
+/* ── UPTOWN ── */
+a:focus-visible, video:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.divider, .section { width: 100%; }
+.game-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--border); background: var(--bg); }
+.game-hero-pic {
+  position: absolute; inset: 0 0 0 30%;
+  background: url("uptown/lamp-head.jpg") 50% 38% / cover no-repeat;
+}
+.game-hero-pic::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, #070d1a, rgba(7,13,26,0.45) 24%, rgba(7,13,26,0) 48%);
+}
+.game-hero-inner { position: relative; max-width: 1060px; margin: 0 auto; padding: 6rem 1.5rem; }
+.game-logo { display: block; width: min(420px, 78vw); height: auto; margin: 0 0 0.75rem -20px; mix-blend-mode: screen; }
+.game-line { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; letter-spacing: -0.03em; color: #fff; margin-bottom: 0.75rem; }
+.game-desc { max-width: 440px; color: #a3afc2; line-height: 1.75; margin-bottom: 2rem; }
+.game-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.game-actions .btn-outline { color: #dbe3ee; background: rgba(7,13,26,0.6); border-color: rgba(255,255,255,0.18); }
+.game-note { margin-top: 1.25rem; font-size: 0.82rem; color: #a3afc2; }
+
+.trailer { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--border); border-radius: 10px; background: #000; }
+
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+.shot { display: block; overflow: hidden; border-radius: 10px; border: 1px solid var(--border); transition: border-color 0.15s; }
+.shot:hover { border-color: var(--border-hover); }
+.shot img { display: block; width: 100%; height: auto; }
+
+.feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--border); }
+.feat { background: var(--bg2); padding: 1.75rem; }
+.feat h3 { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 0.4rem; }
+.feat p { font-size: 0.87rem; color: #8593a8; line-height: 1.65; }
+
+.steps { list-style: none; counter-reset: s; max-width: 640px; }
+.steps li { counter-increment: s; position: relative; padding: 0 0 1.5rem 3rem; color: #8593a8; font-size: 0.92rem; line-height: 1.65; }
+.steps li::before {
+  content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px;
+  display: grid; place-items: center; border-radius: 6px;
+  background: var(--cyan-dim); border: 1px solid var(--cyan-border); color: var(--cyan); font-size: 0.8rem; font-weight: 700;
+}
+.steps strong { display: block; color: #fff; font-size: 0.98rem; }
+
+@media (max-width: 760px) {
+  .shots, .feats { grid-template-columns: 1fr 1fr; }
+  .game-hero-inner { padding: 16rem 1.25rem 2.5rem; }
+  .game-hero-pic { left: 0; bottom: 38%; background-position: 48% 30%; }
+  .game-hero-pic::after { background: linear-gradient(180deg, rgba(7,13,26,0) 35%, #070d1a 97%); }
+  .section { padding: 3rem 1.25rem; }
+}
+@media (max-width: 520px) {
+  .feats { grid-template-columns: 1fr; }
+  .shots { gap: 0.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="main.html" class="brand">itz<span>toby</span></a>
+    <div class="nav-right">
+      <a href="main.html#apps" class="nav-btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        All projects
+      </a>
+    </div>
+  </div>
+</nav>
+
+<div class="game-hero">
+  <div class="game-hero-pic"></div>
+  <div class="game-hero-inner">
+    <h1><img class="game-logo" src="uptown/logo.png" alt="UpTown" width="780" height="160"></h1>
+    <p class="game-line">One of you is the monster.</p>
+    <p class="game-desc">A VR horror game for Meta Quest. Hang out as an ape, explore with your friends, and run when the light goes red.</p>
+    <div class="game-actions">
+      <a href="https://toastertoby14.itch.io/uptown" class="btn-cyan" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg> Download on itch.io</a>
+      <a href="#trailer" class="btn-outline"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg> Watch the trailer</a>
+    </div>
+    <p class="game-note">Contains blood and gore.</p>
+  </div>
+</div>
+
+<div class="section" id="trailer">
+  <div class="section-header"><h2 class="section-title">Trailer</h2></div>
+  <video class="trailer" controls preload="none" playsinline poster="uptown/poster.jpg" src="uptown/trailer.mp4"></video>
+</div>
+
+<div class="divider"><hr></div>
+
+<div class="section">
+  <div class="section-header"><h2 class="section-title">What's in it</h2></div>
+  <div class="feats">
+    <div class="feat"><h3>Be the monster</h3><p>With two or more players, everyone votes for a map and one of you is picked. The rest run.</p></div>
+    <div class="feat"><h3>Grab and rip</h3><p>The monster grabs you, then pulls. Shake your hands to break free before it does.</p></div>
+    <div class="feat"><h3>Five maps</h3><p>Backrooms, Office, Caves, Bunker and Warehouse.</p></div>
+    <div class="feat"><h3>The bunker</h3><p>Go in for loot, sell it and get out. Lamp Head hears you, and his light goes red when he sees you.</p></div>
+    <div class="feat"><h3>Flood hall</h3><p>Cross the sinking platforms without falling in with the Gulper.</p></div>
+    <div class="feat"><h3>Hats and stuff</h3><p>Earn coins and spend them on hats, glasses and things to hold.</p></div>
+  </div>
+</div>
+
+<div class="section" style="padding-top:0">
+  <div class="section-header"><h2 class="section-title">Screenshots</h2></div>
+  <div class="shots">
+    <a class="shot" href="uptown/uptown.jpg" target="_blank" rel="noopener"><img src="uptown/uptown.jpg" alt="Three apes hanging out in the start room" width="1280" height="720" loading="lazy"></a>
+    <a class="shot" href="uptown/snowman.jpg" target="_blank" rel="noopener"><img src="uptown/snowman.jpg" alt="Two apes next to a snowman" width="1280" height="720" loading="lazy"></a>
+    <a class="shot" href="uptown/vote.jpg" target="_blank" rel="noopener"><img src="uptown/vote.jpg" alt="Players in the lobby, voting for a map" width="1280" height="720" loading="lazy"></a>
+    <a class="shot" href="uptown/warehouse.jpg" target="_blank" rel="noopener"><img src="uptown/warehouse.jpg" alt="The warehouse map, full of racks and snow" width="1280" height="720" loading="lazy"></a>
+    <a class="shot" href="uptown/caves.jpg" target="_blank" rel="noopener"><img src="uptown/caves.jpg" alt="Two apes in the caves" width="1280" height="720" loading="lazy"></a>
+    <a class="shot" href="uptown/flood.jpg" target="_blank" rel="noopener"><img src="uptown/flood.jpg" alt="An ape by the water in the flood hall" width="1280" height="720" loading="lazy"></a>
+  </div>
+</div>
+
+<div class="divider"><hr></div>
+
+<div class="section" id="install">
+  <div class="section-header"><h2 class="section-title">How to install it</h2></div>
+  <ol class="steps">
+    <li><strong>Download the APK</strong>Get it from the UpTown page on itch.io, on a computer.</li>
+    <li><strong>Turn on developer mode</strong>Do this for your headset in the Meta Horizon phone app. If you're not the account holder, ask them first.</li>
+    <li><strong>Plug in your Quest</strong>Use a USB cable, put the headset on and allow the connection.</li>
+    <li><strong>Install the APK</strong>Open SideQuest on the computer and use its install-from-file button.</li>
+    <li><strong>Play</strong>In the headset, open your apps, choose Unknown Sources and pick UpTown.</li>
+  </ol>
+  <a href="https://toastertoby14.itch.io/uptown" class="btn-cyan" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg> Download on itch.io</a>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-brand">itz<span>toby</span></span>
+    <span class="footer-copy">© 2026 itztoby</span>
+  </div>
+</footer>
+
+</body>
+</html>

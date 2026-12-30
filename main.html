@@ -193,6 +193,7 @@ a.app-card:hover { background: #0f1e35; }
   justify-content: space-between;
   gap: 1rem;
 }
+@media (min-width: 620px) { .app-wide { grid-column: span 2; } } /* fills the row, so there is no empty box */
 .app-icon {
   width: 40px; height: 40px;
   border-radius: 8px;
@@ -497,6 +498,19 @@ footer {
   </div>
   <div class="apps-grid">
 
+    <a href="uptown.html" class="app-card app-wide">
+      <div class="app-card-top">
+        <div class="app-icon" style="width:112px;background:#000;"><img src="uptown/logo.png" alt="UpTown" style="object-fit:contain;"></div>
+        <span class="app-tag live">Live</span>
+      </div>
+      <div class="app-name">UpTown</div>
+      <div class="app-desc">A VR horror game for Meta Quest. Hang out as an ape with your friends, but one of you is the monster.</div>
+      <div class="app-link">
+        Get the game
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </a>
+
     <a href="https://orca.itztoby.co.uk/" class="app-card" rel="noopener noreferrer">
       <div class="app-card-top">
         <div class="app-icon"><img src="orca.png" alt="Orca"></div>
@@ -571,9 +585,9 @@ footer {
       <span class="contact-value">07493 636616</span>
       <span class="contact-action">Call &rarr;</span>
     </a>
-    <a href="/cdn-cgi/l/email-protection#63170c011a0c020d52525123040e020a0f4d000c0e" class="contact-card">
+    <a href="mailto:tobyoan112@gmail.com" class="contact-card">
       <span class="contact-label">Email</span>
-      <span class="contact-value"><span class="__cf_email__" data-cfemail="93e7fcf1eafcf2fda2a2a1d3f4fef2faffbdf0fcfe">[email&#160;protected]</span></span>
+      <span class="contact-value">tobyoan112@gmail.com</span>
       <span class="contact-action">Send email &rarr;</span>
     </a>
   </div>
@@ -630,7 +644,7 @@ footer {
   </div>
 </div>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://api.itisnow.net/button.js" data-app-id="app_XnOUnf_n2Js1" data-button="false"></script>
+<script src="https://api.itisnow.net/button.js" data-app-id="app_XnOUnf_n2Js1" data-button="false"></script>
 
 <script>
   var API = 'https://api.itisnow.net';
